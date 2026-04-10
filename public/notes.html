@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Notes App</title>
+    <link rel="stylesheet" href="notesStyles.css">
+</head>
+
+<body>
+    <header>
+        <div>
+            <button onclick="newNote()">New Note</button>
+        </div>
+        <div>
+            <input type="text" id="search" placeholder="Search notes" oninput="loadNotes()">
+            <button onclick="logout()">Logout</button>
+        </div>
+    </header>
+    <h1>Notes</h1>
+    <div id="notesGrid"></div>
+    <div id="modal">
+        <div id="modalContentBox">
+            <input type="text" id="modalTitle" placeholder="Title">
+            <textarea id="modalContent" placeholder="Content" rows="5"></textarea>
+            <input type="hidden" id="modalColor">
+            <div id="colorOptions" style="margin: 10px 0;">
+                <button style="background-color: white; border: 1px solid #ccc;"
+                    onclick="setModalColor('white')">White</button>
+                <button style="background-color: lightblue; border: 1px solid #ccc;"
+                    onclick="setModalColor('lightblue')">Light Blue</button>
+                <button style="background-color: lightgreen; border: 1px solid #ccc;"
+                    onclick="setModalColor('lightgreen')">Light Green</button>
+                <button style="background-color: lightpink; border: 1px solid #ccc;"
+                    onclick="setModalColor('lightpink')">Light Pink</button>
+            </div>
+            <button onclick="saveModal()">Save</button>
+            <button id="deleteBtn" onclick="deleteModal()">Delete</button>
+            <button onclick="closeModal()">Close</button>
+        </div>
+    </div>
+    </div>
+    <script src="notes.js"></script>
+</body>
+
+</html>
